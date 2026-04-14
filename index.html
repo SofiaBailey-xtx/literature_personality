@@ -1,0 +1,611 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes, viewport-fit=cover">
+  <title>📖 文心人格 · 文学人格测试</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background: linear-gradient(145deg, #f7f3e9 0%, #e8dccf 100%);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-family: 'Georgia', 'Times New Roman', '宋体', 'Songti SC', serif;
+      padding: 16px;
+      margin: 0;
+    }
+
+    .test-card {
+      max-width: 700px;
+      width: 100%;
+      background: rgba(255, 253, 245, 0.9);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      box-shadow: 0 20px 40px -12px rgba(0, 0, 0, 0.25), 0 8px 24px -6px rgba(60, 40, 20, 0.15);
+      border-radius: 40px;
+      border: 1px solid #dac8b0;
+      padding: 28px 24px 32px;
+      transition: all 0.3s ease;
+    }
+
+    h1 {
+      font-size: 2.6rem;
+      font-weight: 500;
+      letter-spacing: 4px;
+      text-align: center;
+      color: #3e2e21;
+      margin-bottom: 6px;
+      text-shadow: 2px 2px 0 rgba(232, 200, 160, 0.3);
+      font-family: 'Georgia', 'Times New Roman', serif;
+    }
+
+    .subhead {
+      text-align: center;
+      font-style: italic;
+      color: #6f523b;
+      margin-bottom: 28px;
+      border-bottom: 1px dashed #c9af98;
+      padding-bottom: 14px;
+      font-size: 1.05rem;
+      letter-spacing: 1px;
+    }
+
+    .progress-area {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 20px;
+      color: #4f3a28;
+      font-weight: 500;
+    }
+
+    .question-counter {
+      font-size: 1rem;
+      background: #e7d8c6;
+      padding: 6px 18px;
+      border-radius: 60px;
+      box-shadow: inset 0 1px 3px rgba(0,0,0,0.05);
+    }
+
+    .restart-btn {
+      background: none;
+      border: 1px solid #b2967c;
+      color: #5a3f2b;
+      padding: 6px 16px;
+      border-radius: 40px;
+      font-size: 0.9rem;
+      cursor: pointer;
+      font-family: inherit;
+      transition: 0.2s;
+      backdrop-filter: blur(4px);
+      background: rgba(255,250,240,0.5);
+    }
+
+    .restart-btn:hover {
+      background: #b2967c;
+      color: #fdf6ed;
+      border-color: #7f6248;
+    }
+
+    .question-box {
+      margin: 16px 0 28px;
+    }
+
+    .question-text {
+      font-size: 1.7rem;
+      font-weight: 500;
+      line-height: 1.4;
+      color: #2c1f14;
+      margin-bottom: 28px;
+      padding-left: 8px;
+      border-left: 5px solid #b5835a;
+      font-family: 'Georgia', 'Times New Roman', serif;
+    }
+
+    .options {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .option-btn {
+      background: #fdf7f0;
+      border: 1.5px solid #d6bd9e;
+      color: #3e2a1c;
+      padding: 18px 22px;
+      border-radius: 60px;
+      font-size: 1.25rem;
+      text-align: left;
+      cursor: pointer;
+      font-family: 'Georgia', 'Times New Roman', serif;
+      box-shadow: 0 4px 6px rgba(0,0,0,0.02);
+      transition: all 0.15s;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      letter-spacing: 0.3px;
+    }
+
+    .option-btn:hover {
+      background: #eadbcb;
+      border-color: #a58363;
+      box-shadow: 0 8px 12px -8px rgba(70, 40, 20, 0.1);
+      transform: translateY(-1px);
+    }
+
+    .option-letter {
+      background: #c7ad8f;
+      color: #fdf3e5;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: bold;
+      font-size: 1.2rem;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+    }
+
+    .nav-buttons {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 28px;
+    }
+
+    .nav-btn {
+      background: #e3d2bf;
+      border: none;
+      padding: 12px 32px;
+      border-radius: 48px;
+      font-size: 1.2rem;
+      font-weight: 500;
+      color: #2e1f13;
+      border: 1px solid #b99e84;
+      cursor: pointer;
+      transition: 0.2s;
+      box-shadow: 0 4px 6px rgba(0,0,0,0.03);
+      font-family: inherit;
+    }
+
+    .nav-btn:disabled {
+      opacity: 0.35;
+      pointer-events: none;
+      filter: grayscale(0.4);
+    }
+
+    .nav-btn:hover:not(:disabled) {
+      background: #cbb59b;
+      border-color: #8b6f54;
+    }
+
+    .result-area {
+      margin-top: 10px;
+    }
+
+    .personality-card {
+      background: #f3ede5;
+      border-radius: 36px;
+      padding: 28px 24px;
+      border: 1px solid #d4bd9f;
+      box-shadow: inset 0 1px 6px #fff8f0, 0 12px 18px -10px rgba(60, 40, 20, 0.1);
+    }
+
+    .character-name {
+      font-size: 2.8rem;
+      font-weight: 600;
+      color: #2e1d0e;
+      line-height: 1.1;
+      margin-bottom: 4px;
+    }
+
+    .character-source {
+      font-size: 1.2rem;
+      font-style: italic;
+      color: #76583e;
+      margin-bottom: 24px;
+      border-bottom: 1px dashed #c3aa92;
+      padding-bottom: 16px;
+    }
+
+    .character-desc {
+      font-size: 1.15rem;
+      line-height: 1.6;
+      color: #2f231a;
+      margin-bottom: 30px;
+    }
+
+    .quote {
+      font-style: italic;
+      padding: 16px 20px;
+      background: #e4d5c2;
+      border-radius: 28px;
+      color: #2f1f12;
+      font-size: 1.1rem;
+      border-left: 6px solid #9e7b5c;
+    }
+
+    .retake-btn {
+      background: #b2967c;
+      border: none;
+      color: #fbf3e8;
+      padding: 16px 24px;
+      border-radius: 60px;
+      font-size: 1.25rem;
+      font-weight: 500;
+      width: 100%;
+      margin-top: 28px;
+      cursor: pointer;
+      font-family: inherit;
+      box-shadow: 0 8px 14px rgba(100, 60, 30, 0.1);
+      transition: 0.2s;
+      border: 1px solid #9a7b5e;
+    }
+
+    .retake-btn:hover {
+      background: #9f8266;
+      box-shadow: 0 6px 12px rgba(70, 40, 20, 0.15);
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    .finish-highlight {
+      text-align: center;
+      margin-top: 16px;
+    }
+
+    .footer-note {
+      margin-top: 22px;
+      text-align: right;
+      font-size: 0.8rem;
+      color: #9a846e;
+    }
+
+    @media (max-width: 480px) {
+      .test-card { padding: 20px 16px; }
+      h1 { font-size: 2rem; }
+      .question-text { font-size: 1.4rem; }
+      .option-btn { padding: 14px 16px; font-size: 1.1rem; }
+      .character-name { font-size: 2.2rem; }
+    }
+  </style>
+</head>
+<body>
+<div class="test-card" id="appContainer">
+  <h1>文心·人格</h1>
+  <div class="subhead">你骨子里住着哪位文学人物？</div>
+
+  <!-- 进度与重置 (测试界面) -->
+  <div id="quizHeader" class="progress-area">
+    <span class="question-counter" id="counterText">第1 / 12问</span>
+    <button class="restart-btn" id="restartBtnTop">↻ 重测</button>
+  </div>
+
+  <!-- 动态区域：问卷或结果 -->
+  <div id="quizSection">
+    <!-- 问卷区块 -->
+    <div id="questionnaireBlock">
+      <div class="question-box">
+        <div class="question-text" id="questionDisplay">加载中...</div>
+        <div class="options" id="optionsContainer"></div>
+      </div>
+      <div class="nav-buttons">
+        <button class="nav-btn" id="prevBtn" disabled>← 上一题</button>
+        <button class="nav-btn" id="nextBtn">下一题 →</button>
+      </div>
+    </div>
+
+    <!-- 结果区块 (初始隐藏) -->
+    <div id="resultBlock" class="result-area hidden">
+      <div class="personality-card" id="resultCard">
+        <!-- 动态填充 -->
+      </div>
+      <button class="retake-btn" id="retakeFromResult">重新探索 · 再测一次</button>
+    </div>
+  </div>
+  <div class="footer-note">—— 中外名著 · 灵魂镜像 ——</div>
+</div>
+
+<script>
+  (function(){
+    "use strict";
+
+    // ---------- 文学人物库 (中外著名文学作品角色) ----------
+    const PERSONALITIES = [
+      {
+        id: 'sunwukong',
+        name: '孙悟空',
+        source: '《西游记》· 吴承恩',
+        description: '你拥有不羁的反叛精神与无穷的生命力。聪慧机敏，不畏权威，在束缚中依然追寻自由与真我。看似顽皮，实则重情重义，心中有一把火，永远向着远方。',
+        quote: '“我若成佛，天下无魔；我若成魔，佛奈我何。” —— 大圣的傲骨与慈悲。'
+      },
+      {
+        id: 'lindaiyu',
+        name: '林黛玉',
+        source: '《红楼梦》· 曹雪芹',
+        description: '你心思细腻，敏感多情，有着诗人般的灵魂。才华横溢却容易感伤，对美与真情有着极致的追求。外表纤弱，内心却有一片孤高的精神世界。',
+        quote: '“孤标傲世偕谁隐，一样花开为底迟？” —— 问菊，亦是自问。'
+      },
+      {
+        id: 'gatsby',
+        name: '杰伊·盖茨比',
+        source: '《了不起的盖茨比》· 菲茨杰拉德',
+        description: '你浪漫而执着，为了心中那盏绿灯可以付出一切。你相信梦想，即使它遥不可及。外表华丽，内心却保留着最纯粹的渴望，带有一种悲剧性的高贵。',
+        quote: '“于是我们奋力向前划，逆流而上的小舟，不停倒退，回到过去。”'
+      },
+      {
+        id: 'montecristo',
+        name: '爱德蒙·唐泰斯',
+        source: '《基督山伯爵》· 大仲马',
+        description: '你沉静、坚韧，经历过黑暗却未失去理智。你善于谋划，懂得等待，心中既有复仇的火焰，也保留着宽恕的余地。智慧是你的剑，耐心是你的盾。',
+        quote: '“人类的全部智慧就包含在这两个词中：等待和希望。”'
+      },
+      {
+        id: 'anna',
+        name: '安娜·卡列尼娜',
+        source: '《安娜·卡列尼娜》· 托尔斯泰',
+        description: '你充满激情，向往真挚的爱情与自由。你无法忍受虚伪，敢于冲破世俗枷锁。你的灵魂炽热而矛盾，在追求幸福的过程中展现出惊人的勇气与脆弱。',
+        quote: '“幸福的家庭都是相似的，不幸的家庭各有各的不幸。”'
+      },
+      {
+        id: 'zhugeliang',
+        name: '诸葛亮',
+        source: '《三国演义》· 罗贯中',
+        description: '你智谋超群，胸怀天下，有着“鞠躬尽瘁”的责任感。你善于分析、计划周详，理性中不乏温情。你的忠诚与远见令人敬仰，如北辰般指引方向。',
+        quote: '“非淡泊无以明志，非宁静无以致远。”'
+      },
+      {
+        id: 'donquixote',
+        name: '堂吉诃德',
+        source: '《堂吉诃德》· 塞万提斯',
+        description: '你是个理想主义者，哪怕与现实格格不入，也要坚持心中的骑士精神。你善良、固执，做着旁人眼中的“荒唐梦”，但你的纯粹让世界多了一份浪漫。',
+        quote: '“我知道我是谁，以及我想成为谁。”'
+      },
+      {
+        id: 'scarlett',
+        name: '斯嘉丽·奥哈拉',
+        source: '《飘》· 玛格丽特·米切尔',
+        description: '你顽强、务实，拥有惊人的生命力。无论遭遇什么打击，你总能站起来说“明天又是新的一天”。你或许有些自私，却从不向命运低头。',
+        quote: '“明天又是新的一天。”'
+      }
+    ];
+
+    // ---------- 问卷题目 (12题，映射到不同人格倾向) ----------
+    const QUESTIONS = [
+      { text: '在人群中，你通常更倾向于？', options: ['成为焦点，带动气氛', '安静观察，偶尔发言', '与少数知己深谈', '避免成为注意中心'] },
+      { text: '面对不公正的事情，你会？', options: ['直接反抗，据理力争', '内心愤慨，但审时度势', '用智慧周旋，曲线改变', '感到无力，默默承受'] },
+      { text: '哪种描述更符合你的爱情观？', options: ['轰轰烈烈，不计后果', '相知相惜，灵魂契合', '浪漫执着，哪怕无望', '实际考量，稳定长久'] },
+      { text: '你更欣赏哪种品质？', options: ['自由不羁，敢于打破规则', '才华与敏感，艺术气质', '忠诚与责任感', '智慧与谋略'] },
+      { text: '当你感到压力时，通常会？', options: ['行动，转移注意力', '倾诉或写下来', '独自思考，计划未来', '沉浸在艺术或自然中'] },
+      { text: '朋友眼中的你，最可能是？', options: ['乐观有趣，像个活宝', '温柔细腻，善解人意', '可靠稳重，值得信赖', '特立独行，有主见'] },
+      { text: '如果你能穿越，你希望去往？', options: ['神话与冒险的世界', '大观园般的诗酒年华', '爵士时代的华丽派对', '权谋与智慧交锋的三国'] },
+      { text: '对于“规则”，你的态度是？', options: ['规则就是用来打破的', '反感束缚，但会表面遵守', '尊重规则，但保留自我', '规则是秩序的基石'] },
+      { text: '哪种场景更让你心动？', options: ['腾云驾雾，自由驰骋', '葬花吟诗，月下听琴', '绿灯长明，隔岸相望', '羽扇纶巾，谈笑间樯橹灰飞烟灭'] },
+      { text: '你更愿意如何度过周末？', options: ['探索新鲜事物，冒险', '看书、看电影，沉浸精神世界', '与挚友或爱人温馨相处', '整理思绪，为未来做计划'] },
+      { text: '面对悲剧或遗憾，你倾向于？', options: ['愤怒反抗，绝不屈服', '感伤落泪，但化为诗意', '接受并带着它继续前行', '从中学习，变得更强大'] },
+      { text: '哪一句更触动你的内心？', options: ['我命由我不由天', '花落人亡两不知', '我们继续奋力向前', '淡泊明志，宁静致远'] }
+    ];
+
+    // 为每个人格分配权重倾向 (与选项对应，每题选项索引0~3)
+    // 根据选项累积得分，最后取最高的人格
+    // 设计映射: 每个人格在不同选项上有偏好权重
+    const WEIGHT_MAP = {
+      sunwukong:  [3,0,2,0, 3,0,3,3, 3,3,0,0],   // 孙悟空: 自由/反抗/冒险
+      lindaiyu:   [1,2,1,2, 3,1,1,1, 1,1,1,1],   // 黛玉: 细腻/诗性/感伤
+      gatsby:     [2,3,2,1, 2,2,2,2, 2,2,2,2],   // 盖茨比: 浪漫执着
+      montecristo:[1,3,2,3, 2,3,3,2, 3,3,2,3],   // 基督山: 智谋/等待/强大
+      anna:       [2,1,3,0, 1,1,0,1, 0,2,1,1],   // 安娜: 激情/爱情/矛盾
+      zhugeliang: [1,2,1,3, 2,3,3,1, 3,2,3,3],   // 诸葛亮: 智慧/责任/淡泊
+      donquixote: [0,3,0,2, 3,0,0,0, 0,0,3,0],   // 堂吉诃德: 理想/固执/浪漫
+      scarlett:   [3,1,3,1, 0,0,0,0, 0,0,2,0]    // 斯嘉丽: 顽强/现实/明天
+    };
+
+    // ---------- 状态 ----------
+    let currentIndex = 0;               // 0~11
+    let answers = new Array(12).fill(null); // 存储每道题所选选项索引 (0~3)
+    
+    // DOM 元素
+    const quizHeader = document.getElementById('quizHeader');
+    const counterText = document.getElementById('counterText');
+    const questionDisplay = document.getElementById('questionDisplay');
+    const optionsDiv = document.getElementById('optionsContainer');
+    const prevBtn = document.getElementById('prevBtn');
+    const nextBtn = document.getElementById('nextBtn');
+    const questionnaireBlock = document.getElementById('questionnaireBlock');
+    const resultBlock = document.getElementById('resultBlock');
+    const resultCard = document.getElementById('resultCard');
+    
+    const restartBtnTop = document.getElementById('restartBtnTop');
+    const retakeFromResult = document.getElementById('retakeFromResult');
+
+    // 辅助函数: 渲染当前题目
+    function renderQuestion(index) {
+      const q = QUESTIONS[index];
+      questionDisplay.textContent = q.text;
+      
+      const selectedOpt = answers[index];
+      let html = '';
+      const letters = ['A', 'B', 'C', 'D'];
+      q.options.forEach((opt, optIdx) => {
+        const isSelected = (selectedOpt === optIdx);
+        html += `
+          <div class="option-btn" data-option-index="${optIdx}" style="${isSelected ? 'background: #d9c2a7; border-color: #8b6f54;' : ''}">
+            <span class="option-letter">${letters[optIdx]}</span>
+            ${opt}
+          </div>
+        `;
+      });
+      optionsDiv.innerHTML = html;
+      
+      // 更新计数器
+      counterText.textContent = `第${index+1} / ${QUESTIONS.length}问`;
+      
+      // 更新按钮状态
+      prevBtn.disabled = (index === 0);
+      // 如果是最后一题，改变文字
+      if (index === QUESTIONS.length - 1) {
+        nextBtn.textContent = '完成 · 揭晓人格';
+      } else {
+        nextBtn.textContent = '下一题 →';
+      }
+      
+      // 绑定选项事件 (事件委托)
+      Array.from(document.querySelectorAll('.option-btn')).forEach(btn => {
+        btn.addEventListener('click', (e) => {
+          const optionIdx = parseInt(btn.dataset.optionIndex, 10);
+          selectOption(currentIndex, optionIdx);
+        });
+      });
+    }
+
+    // 选择选项
+    function selectOption(qIndex, optIndex) {
+      if (answers[qIndex] === optIndex) return; // 相同不重复渲染
+      answers[qIndex] = optIndex;
+      renderQuestion(qIndex); 
+      
+      // 如果所有题都已答，可高亮 (没有自动跳转)
+    }
+
+    // 切换到指定题目
+    function goToQuestion(index) {
+      if (index < 0 || index >= QUESTIONS.length) return;
+      currentIndex = index;
+      renderQuestion(currentIndex);
+    }
+
+    // 下一题 / 完成
+    function handleNext() {
+      // 如果当前题目还没选，不能进入下一步？为了友好，允许跳，但最好提示。这里我们允许，但给出小提醒(可选)
+      if (answers[currentIndex] === null) {
+        alert('请先选择一个选项，再继续。');
+        return;
+      }
+      
+      if (currentIndex === QUESTIONS.length - 1) {
+        // 完成测验，计算结果
+        if (answers.includes(null)) {
+          alert('您还有题目未作答，请补全所有问题。');
+          // 自动跳转到第一个未答题？
+          const firstNull = answers.findIndex(a => a === null);
+          if (firstNull !== -1) goToQuestion(firstNull);
+          return;
+        }
+        showResult();
+      } else {
+        goToQuestion(currentIndex + 1);
+      }
+    }
+
+    // 计算人格得分
+    function computePersonality() {
+      const scores = {};
+      Object.keys(WEIGHT_MAP).forEach(id => { scores[id] = 0; });
+      
+      for (let qIdx = 0; qIdx < answers.length; qIdx++) {
+        const selected = answers[qIdx];
+        if (selected === null) continue;
+        // 遍历每个人格
+        Object.entries(WEIGHT_MAP).forEach(([pid, weightArray]) => {
+          // weightArray 长度与题目一致 (12)
+          const w = weightArray[qIdx];
+          // 我们根据选项和权重偏移: 如果选项与人格倾向匹配，则加分。
+          // 权重设计: 数值0~3 表示对该选项的偏爱程度 (0表示不倾向,3非常倾向)
+          // 但是selected是0~3。我们可以比较: 如果权重数组里该题目的值正好等于selected? 简单起见，改为匹配得分。
+          // 更稳健: 加权方式：人格预设倾向选项=权重值。若selected===权重值，加3分；若差1，加1分；差太多不加。
+          const diff = Math.abs(selected - w);
+          let addScore = 0;
+          if (diff === 0) addScore = 3;
+          else if (diff === 1) addScore = 1;
+          // 其他不加
+          scores[pid] += addScore;
+        });
+      }
+      return scores;
+    }
+
+    function getTopPersonality(scores) {
+      let maxId = 'sunwukong';
+      let maxScore = -1;
+      Object.entries(scores).forEach(([id, score]) => {
+        if (score > maxScore) {
+          maxScore = score;
+          maxId = id;
+        }
+      });
+      return maxId;
+    }
+
+    function showResult() {
+      // 隐藏问卷，显示结果
+      questionnaireBlock.classList.add('hidden');
+      resultBlock.classList.remove('hidden');
+      quizHeader.style.opacity = '0.6';  // 淡化进度条，但不隐藏
+
+      const scores = computePersonality();
+      const topId = getTopPersonality(scores);
+      const character = PERSONALITIES.find(c => c.id === topId) || PERSONALITIES[0];
+      
+      const resultHtml = `
+        <div class="character-name">${character.name}</div>
+        <div class="character-source">${character.source}</div>
+        <div class="character-desc">${character.description}</div>
+        <div class="quote">“${character.quote}”</div>
+      `;
+      resultCard.innerHTML = resultHtml;
+    }
+
+    // 重置测试
+    function resetTest() {
+      answers = new Array(12).fill(null);
+      currentIndex = 0;
+      
+      // 切换到问卷视图
+      questionnaireBlock.classList.remove('hidden');
+      resultBlock.classList.add('hidden');
+      quizHeader.style.opacity = '1';
+      
+      renderQuestion(0);
+      prevBtn.disabled = true;
+      nextBtn.textContent = '下一题 →';
+    }
+
+    // 事件绑定
+    prevBtn.addEventListener('click', () => {
+      if (currentIndex > 0) goToQuestion(currentIndex - 1);
+    });
+    
+    nextBtn.addEventListener('click', handleNext);
+    
+    restartBtnTop.addEventListener('click', () => {
+      if (confirm('重新开始测试？当前进度会丢失。')) {
+        resetTest();
+      }
+    });
+    
+    retakeFromResult.addEventListener('click', () => {
+      resetTest();
+    });
+
+    // 初始化
+    function init() {
+      resetTest();
+    }
+
+    init();
+
+    // 处理手动通过选项点击后的自动下一题? 不需要，让用户自己点下一题更稳。
+    // 额外: 若最后一题完成也可通过点击完成进入结果。
+  })();
+</script>
+</body>
+</html>
